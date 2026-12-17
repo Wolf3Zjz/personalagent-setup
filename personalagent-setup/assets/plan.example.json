@@ -1,0 +1,15 @@
+{
+  "goal": "只收分给 editor 的新阻塞事项，先做本地演练",
+  "allowed": "读演练文件，写本地队列和告警日志",
+  "ask_first": "真实源、调度、外发、账号与权限变动",
+  "never_share": "私人消息、凭据、原文和内部链接",
+  "source": "demo.jsonl",
+  "format": "jsonl",
+  "rule": "blocked",
+  "target": "editor",
+  "keyword": "",
+  "interval_seconds": 300,
+  "stale_seconds": 900,
+  "timezone": "Asia/Shanghai",
+  "daily_time": "08:00"
+}

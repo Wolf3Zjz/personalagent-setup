@@ -1,0 +1,2 @@
+{"id":"demo:003:1","source":"调度","target":"research","task_id":"003","status":"blocked","title":"其他人的单","body":"等示例文稿","ts":"2026-01-01T07:00:00+08:00","priority":2}
+{"id":"demo:004:1","source":"调度","target":"editor","task_id":"004","status":"blocked","title":"新稿缺图","body":"请确认图表来源","ts":"2026-01-01T07:00:00+08:00","priority":2}
