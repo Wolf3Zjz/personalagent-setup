@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db*
+*.log
+.env
+.env.*
+plan.json
+pa-lab/
+.venv/
+.DS_Store
+*.zip
