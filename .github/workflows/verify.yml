@@ -1,0 +1,26 @@
+name: Verify PersonalAgent
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2022]
+        python: ["3.9", "3.12", "3.14"]
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    defaults:
+      run:
+        working-directory: personalagent-setup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python scripts/sentinel.py --demo
+      - run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - run: python scripts/aggregate.py --source assets/示例台账.jsonl --out sample.md
