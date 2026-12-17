@@ -1,4 +1,4 @@
-# 2.0.0 验收记录
+# 验收记录（2.1.0）
 
 2026-12-17 · Windows · Python 3.12.14 · 仅本地与模拟端点。运行不需要第三方 Python 包。GitHub Actions 的版本矩阵是预设，未计入本地通过数。
 
@@ -21,7 +21,7 @@ python scripts/sentinel.py --demo
 python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
-33 项通过。单测包含临时 SQLite、真实 Python 子进程、CLI 返回码、模拟 HTTP 与 SMTP，不读取用户的真实数据源。保留原有十个测试场景，更新统计字段断言。新增生命周期、通知隔离、无效配置、投递退避、接收人过滤、隐私、审批摘要与工作区测试。
+42 项通过（2.0.0 的 33 项 + 2.1.0 新增适配器/.bat 唤醒 9 项，均为离线用例：假 GitHub/RSS/JSON 响应、同 ID 变化生成新事件 id、token 环境变量缺失报错、.bat 经 cmd.exe 包装且 stdin 传事件）。单测包含临时 SQLite、真实 Python 子进程、CLI 返回码、模拟 HTTP 与 SMTP，不读取用户的真实数据源。保留原有十个测试场景，更新统计字段断言。新增生命周期、通知隔离、无效配置、投递退避、接收人过滤、隐私、审批摘要与工作区测试。
 
 [本地演练](personalagent-setup/references/sentinel.md) 使用模拟工单。首轮 0，新增 1，复读 0。唯一入队事件为 demo:004:1，状态 local。独立 PAgent 按包内说明在另一私有目录得到了相同结果。未发送外部消息。
 

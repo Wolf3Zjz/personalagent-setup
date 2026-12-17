@@ -1,6 +1,8 @@
 # PersonalAgent 搭建 Skill
 
-**2.0.0 · 简体中文 · Python 3.9+ · 运行时只用标准库**
+**2.1.0 · 简体中文 · Python 3.9+ · 运行时只用标准库**
+
+> ⚠️ **先说清一个局限：同机 watch 发现不了整机停摆。** 哨兵和它的心跳检查跑在同一台机器上时，机器断电、休眠或系统崩了，两边一起沉默，不会有人报警。需要「机器死了也能知道」，必须另配宿主之外的看门狗（另一台机器、云端定时探活或独立通知通道）。装上它不等于有人在看。
 
 把「帮我盯这件事」变成一套可交接的工作流。让普通脚本做高频检查，命中后再交给获准的接收端。先用一份模拟台账跑通全程，不需要 API Key。
 
@@ -25,6 +27,7 @@ python -m unittest discover -s scripts -p "test_*.py" -v
 | 让 PAgent 盘点、提问并按八步搭建 | [技能入口](personalagent-setup/SKILL.md) |
 | 从用户要求生成私有工作区 | [计划样例](personalagent-setup/assets/plan.example.json) · [工作区脚本](personalagent-setup/scripts/workflow.py) |
 | 盯工单、资讯、内容、计算或晨报 | [五类工作流](personalagent-setup/references/workflows.md) |
+| 盯 GitHub issue、RSS、需 token 的接口 | [只读适配器模板](personalagent-setup/references/adapters.md) |
 | 设置定时器和停用 | [cron、systemd、Windows](personalagent-setup/references/scheduling.md) |
 | 检查交付，升级旧版 | [验收清单](personalagent-setup/assets/验收清单.md) · [版本变化](CHANGELOG.md) |
 
@@ -36,4 +39,4 @@ python -m unittest discover -s scripts -p "test_*.py" -v
 
 ## 授权
 
-© 2026 ZJackie。仅限个人非商业学习。商用和再分发需事先征得同意，详见 [LICENSE](LICENSE)。欢迎分享作者的官方发布链接。
+© 2026 ZJackie。仅限个人非商业学习。**想在公司或团队里用、或任何商用与再分发，请先联系作者 ZJackie 取得授权**（经官方发布渠道或本仓库联系），详见 [LICENSE](LICENSE)。欢迎分享作者的官方发布链接。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PersonalAgent Sentinel 2.0. Stdlib only; no LLM calls (zero model quota). Run --help."""
+"""PersonalAgent Sentinel 2.1. Stdlib only; no LLM calls (zero model quota). Run --help."""
 
 import argparse
 import ssl
@@ -545,8 +545,16 @@ def wake_command(cmd):
         or not all(isinstance(a, str) for a in args)
     ):
         raise ValueError("Expected JSON argv")
-    if not Path(args[0]).is_absolute() or args[0].lower().endswith((".cmd", ".bat")):
+    win_abs = len(args[0]) > 2 and args[0][1] == ":" and args[0][2] in "\\/"
+    if not Path(args[0]).is_absolute() and not win_abs:
         raise ValueError("Expected absolute path to executable")
+    if args[0].lower().endswith((".cmd", ".bat")):
+        # Windows batch receivers: run via cmd.exe explicitly (no shell
+        # interpolation of event data; payload still arrives on stdin).
+        # Extra argv items are passed through as %1, %2, ... -- keep them
+        # free of quotes/metacharacters, cmd.exe re-parses its line.
+        comspec = os.environ.get("COMSPEC") or r"C:\Windows\System32\cmd.exe"
+        args = [comspec, "/d", "/c", args[0]] + args[1:]
 
     def deliver(eid, payload):
         data = json.dumps(

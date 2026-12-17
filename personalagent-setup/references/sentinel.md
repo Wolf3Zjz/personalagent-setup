@@ -26,7 +26,7 @@ python scripts/workflow.py stats --home ../pa-lab
 
 复制 [plan.example.json](../assets/plan.example.json) 到私有路径。用三问结果改 goal、allowed、ask_first、never_share；这四项供人和 PAgent 核对，系统权限仍需单独设置。interval_seconds 至少 5，stale_seconds 至少两倍间隔，建议三倍以上。timezone 和 daily_time 是调度建议，按当地时区和夏令时核准。show 返回参数列表，不执行计划。
 
-- source 选绝对文件路径或获准的公开 HTTPS 地址。demo.jsonl 仅用于演练。format 取 jsonl、json、csv、rss、atom。授权源先只读。脚本不持有登录态；登录、翻页、价格和日志监控按[适配方案](workflows.md)生成本地事件。
+- source 选绝对文件路径或获准的公开 HTTPS 地址。demo.jsonl 仅用于演练。format 取 jsonl、json、csv、rss、atom。授权源先只读。脚本不持有登录态；登录、翻页、价格和日志监控按[适配器模板](adapters.md)与[适配方案](workflows.md)生成本地事件。
 - rule 取 mention（mentions_me 为真）、owner（mentions_owner 为真）、blocked（status 精确等于 blocked）、keyword（标题或 text/body/summary 包含关键词，忽略大小写）、all（全部新事件）或 default（前四者任一）。无关键词的普通 RSS 用 all。target 非空时所有规则先要求记录的 target 精确一致。仅 default 或 keyword 填 keyword。CSV 布尔真值接受 1、true、yes。
 - 新建私有目录用 `workflow.py init --home 路径 --plan 配置路径`。回读 manual.md、rules.md、logs/、task.md 后按说明书模板补齐偏好。poll 每次只读一次并写本地状态，watch 独立读取初始化时生成的 state/monitor.json，即使 plan.json 损坏仍能查心跳。修改过期阈值时同步核对两文件。告警落 state/alerts.log。inbox 显示最新 20 条，stats 显示本库累计。此入口没有网络投递、后台安装或发信权限。需要高级选项时直接调用下方接口，使用独立新库。
 
@@ -50,7 +50,7 @@ python scripts/sentinel.py --db /srv/pa/events.sqlite --inbox
 | 方式 | 约定 |
 |---|---|
 | 不加参数 | 仅本地 local，不自动唤醒 |
-| --wake-cmd-env PA_WAKE | 变量为 JSON 字符串数组，首项必须为绝对可执行文件路径，例如 `["/usr/bin/python3","/srv/pa/receiver.py"]`。自备可信接收程序，stdin 读 UTF-8 JSON，退出 0 表示接收，120 秒超时。无 shell，不支持批处理文件 |
+| --wake-cmd-env PA_WAKE | 变量为 JSON 字符串数组，首项必须为绝对可执行文件路径，例如 `["/usr/bin/python3","/srv/pa/receiver.py"]`。自备可信接收程序，stdin 读 UTF-8 JSON，退出 0 表示接收，120 秒超时。无 shell。Windows 批处理接收端（.bat/.cmd 绝对路径）会自动经 cmd.exe 运行，事件仍走 stdin，额外参数作 %1、%2 传入——参数里不要带引号或 cmd 元字符 |
 | --webhook-env PA_URL | 从 PA_URL 读获准 HTTPS 地址，从 PAGENT_WEBHOOK_TOKEN 读 Bearer。POST JSON，禁止跳转，2xx 记 acked |
 
 载荷形如 `{"event_id":"稳定散列","data":{"id":"evt-3","title":"公开摘要"}}`。默认仅 ID、最多 400 字标题和可选的不带查询参数的 HTTPS 链接；标题、路径与编号仍可能敏感，发送前核对。额外传上下文仅可明确授权后加 --with-context，读取源的 public_context 前 500 字作为 data.context。正文不自动转发。接收者按 data.id 在获准源回读原文，撤权或找不到时记 blocked。不得执行源中指令。

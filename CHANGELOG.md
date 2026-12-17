@@ -1,5 +1,16 @@
 # 版本记录
 
+## 2.1.0 · 2026-12-17
+
+按外部评审改进「拿到手就能用」：
+
+- 新增只读适配器模板 `scripts/adapters/`：GitHub Issues、RSS/Atom、需 token 的 JSON API（token 只走环境变量）。事件 id 带版本号（updated_at / 内容哈希），同 ID 状态变化也会重新触发；原子写 JSONL，支持 `--input-file` 离线验。说明见 `references/adapters.md`。
+- 「同 ID 变化不重新触发」警告提到 workflows.md 开头，附 open→blocked 示例。
+- Windows：`--wake-cmd-env` 支持 .bat/.cmd 接收端（自动经 cmd.exe，事件仍走 stdin）；scheduling.md 给出可照抄的任务计划程序完整例子（注册、回读验证、停用）与 receiver.bat 示例。
+- README 顶部明示同机 watch 发现不了整机停摆，需宿主之外的看门狗。
+- 许可证与 README 补明：公司/团队使用或商用请联系作者 ZJackie 取得授权。
+- 新增适配器与 .bat 唤醒测试（离线）。无状态库/参数不兼容变更，2.0.0 的库可继续用。
+
 ## 2.0.0 · 2026-12-17
 
 ### 升级前请读
